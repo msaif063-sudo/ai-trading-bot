@@ -1,0 +1,37 @@
+name: AI Paper Trading Bot
+
+on:
+  schedule:
+    - cron: '0,15,30,45 4-9 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  run-trading-bot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install libraries
+        run: pip install -q google-genai yfinance pandas requests beautifulsoup4 pydantic
+
+      - name: Run AI Bot
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python bot.py
+
+      - name: Save Trade Logs
+        run: |
+          git config user.name "AI Trading Bot"
+          git config user.email "bot@github.com"
+          git add pro_paper_trades.csv || true
+          git commit -m "Auto update paper trades" || exit 0
+          git push
