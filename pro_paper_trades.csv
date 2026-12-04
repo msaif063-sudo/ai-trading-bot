@@ -1,3 +1,4 @@
 ID,Date,Time,Stock,Action,Entry,Qty,SL,Target,Status,Exit_Price,PnL,Reason
-1,2026-12-04,10:29:06,RELIANCE,SELL,1327.0,15,1337.62,1307.1,OPEN,0.0,0.0,RSI at 36.31 with Bearish EMA trend and IPO regulatory headwinds favors shorting.
-2,2026-12-04,10:29:06,HDFCBANK,SELL,859.6,23,866.48,846.71,OPEN,0.0,0.0,RSI at 49.7 and Bearish trend with negative news and 52-week lows support shorting.
+1,2026-12-04,10:29:06,RELIANCE,SELL,1327.0,15,1337.62,1307.1,SL HIT 🛑,1344.7,-265.5,RSI at 36.31 with Bearish EMA trend and IPO regulatory headwinds favors shorting.
+2,2026-12-04,10:29:06,HDFCBANK,SELL,859.6,23,866.48,846.71,SL HIT 🛑,867.75,-187.45,RSI at 49.7 and Bearish trend with negative news and 52-week lows support shorting.
+3,2026-12-04,11:25:34,RELIANCE,BUY,1344.7,14,1333.94,1368.9,OPEN,0.0,0.0,RSI 57.24 with bullish EMA crossover and positive Jio tariff rally news supports upward momentum.
