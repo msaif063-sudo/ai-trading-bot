@@ -1,17 +1,15 @@
 {
-  "version": "nse_v2_realtime_pro",
+  "version": "nse_v3_ultimate_pro",
   "currency": "INR",
-  "capital": 162591.26506674316,
+  "capital": 114430.79,
   "peak_equity": 114430.79,
   "positions": {},
-  "daily_pnl": 60254.17506674315,
+  "daily_pnl": 14430.79,
   "last_day": "2026-12-13",
-  "cooldown": {
-    "^NSEI": 1797103224.249867
-  },
-  "wins": 8,
-  "total_trades": 15,
-  "gross_profit": 69642.61951951783,
-  "gross_loss": 7051.354452774693,
-  "total_fees": 262.39164497560546
+  "cooldown": {},
+  "wins": 6,
+  "total_trades": 12,
+  "gross_profit": 15740.05,
+  "gross_loss": 1309.26,
+  "total_fees": 185.40
 }
