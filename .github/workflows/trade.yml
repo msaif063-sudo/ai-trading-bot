@@ -2,11 +2,15 @@ name: AI Paper Trading Bot
 
 on:
   schedule:
-    - cron: '0,15,30,45 4-9 * * 1-5'
+    - cron: '*/5 3-10 * * 1-5'
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: nse-trading-bot
+  cancel-in-progress: true
 
 jobs:
   run-trading-bot:
@@ -21,7 +25,9 @@ jobs:
           python-version: '3.11'
 
       - name: Install libraries
-        run: pip install -q google-genai yfinance pandas requests beautifulsoup4 pydantic
+        run: |
+          pip install --upgrade pip
+          pip install -q google-genai yfinance pandas pydantic
 
       - name: Run AI Bot
         env:
@@ -32,6 +38,5 @@ jobs:
         run: |
           git config user.name "AI Trading Bot"
           git config user.email "bot@github.com"
-          git add pro_paper_trades.csv || true
-          git commit -m "Auto update paper trades" || exit 0
-          git push
+          git add index.html nse_state.json pro_paper_trades.csv || true
+          git diff --staged --quiet || (git commit -m "Auto update NSE dashboard & trades" && git push)
