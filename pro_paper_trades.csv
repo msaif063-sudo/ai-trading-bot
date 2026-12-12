@@ -14,3 +14,6 @@ ID,Date,Time,Stock,Action,Entry,Qty,SL,Target,Status,Exit_Price,PnL,Reason
 13,2026-12-10,11:00:45,RELIANCE,SELL,1305.5,15,1315.94,1285.92,TARGET HIT 🎯,1278.9,399.0,RSI at 53.11 with Bearish EMA trend and 52-week low pressure despite IPO news.
 14,2026-12-10,12:51:13,TCS,SELL,2689.4,7,2710.92,2649.06,TARGET HIT 🎯,2647.3,294.7,Bearish trend with EMA9 below EMA20 and negative IT sector news justifies a short position.
 15,2026-12-11,12:34:11,TCS,SELL,2641.7,7,2662.83,2602.07,OPEN,0.0,-71.4,RSI 36.45 and Bearish Trend (EMA9 < EMA20) with negative Q1 results news support short position.
+2026-12-13 00:20,NIFTY 50,SELL,SL HIT,25947.74,-5742.09
+2026-12-13 00:20,ICICIBANK,BUY,TARGET HIT,1676.86,22988.96
+2026-12-13 00:20,TCS,SELL,TARGET HIT,2647.13,30913.61

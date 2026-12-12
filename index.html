@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0">
+<title>SAIF'S NSE APEXQUANT // v2.0_realtime_pro</title>
+<style>
+*{box-sizing:border-box}
+html,body{max-width:100vw;overflow-x:hidden}
+body{background:#05080f;color:#e2e8f0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,monospace;margin:0;padding:10px}
+.header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1e293b;padding-bottom:10px;margin-bottom:10px;gap:4px}
+.title{font-size:13px;font-weight:900;color:#00ff9d}
+.sub{font-size:9px;color:#38bdf8;margin-top:3px;display:flex;align-items:center;gap:5px}
+.dot{width:7px;height:7px;border-radius:50%;background:#f59e0b;display:inline-block;animation:pulse 0.8s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.25}}
+.hdr-right{display:flex;align-items:center;gap:4px}
+.clock{font-size:9px;color:#e2e8f0;background:#0f172a;padding:4px 6px;border-radius:8px;border:1px solid #1e293b;text-align:center;line-height:1.2}
+.sync-btn{background:#00ff9d;color:#05080f;border:none;border-radius:8px;padding:5px 7px;font-size:9.5px;font-weight:900;cursor:pointer}
+.tok-btn{background:#0f172a;color:#f59e0b;border:1px solid #f59e0b55;border-radius:8px;padding:5px 6px;font-size:9px;font-weight:900;cursor:pointer}
+.tok-btn.ok{color:#00ff9d;border-color:#00ff9d55}
+.sec{font-size:10px;font-weight:800;color:#38bdf8;margin:12px 0 7px;display:flex;justify-content:space-between;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.card{background:#0b111e;border:1px solid #1e293b;border-radius:11px;padding:9px;cursor:pointer;min-width:0;overflow:hidden}
+.row{display:flex;justify-content:space-between;align-items:center;margin-bottom:3px}
+.price{font-size:15px;font-weight:800;color:#fff;margin:2px 0;transition:color 0.1s}
+.flash-up{color:#00ff9d !important}
+.flash-dn{color:#ff4d6d !important}
+.meta{font-size:9.5px;color:#94a3b8;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mtf-pill{font-size:8.5px;font-weight:800;padding:2px 5px;border-radius:4px;background:#0f172a;border:1px solid #1e293b;margin-right:3px}
+.bull-p{color:#00ff9d;border-color:#00ff9d44}
+.bear-p{color:#ff4d6d;border-color:#ff4d6d44}
+.badge{display:block;font-size:9px;font-weight:700;padding:4px 6px;border-radius:6px;background:#162032;color:#38bdf8;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tabs{display:flex;gap:4px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px}
+.tab-btn{background:#0f172a;color:#94a3b8;border:1px solid #1e293b;border-radius:7px;padding:5px 8px;font-size:10px;font-weight:800;cursor:pointer;white-space:nowrap}
+.tab-btn.active{background:#00ff9d;color:#05080f;border-color:#00ff9d}
+.close-btn{margin-top:5px;width:100%;background:#1e1b2e;color:#ff4d6d;border:1px solid #ff4d6d55;border-radius:6px;padding:5px;font-size:9.5px;font-weight:800;cursor:pointer}
+.tbl-wrap{width:100%;overflow-x:auto;border-radius:10px;border:1px solid #1e293b}
+table{width:100%;border-collapse:collapse;background:#0b111e;font-size:9.5px}
+th,td{padding:6px 5px;text-align:left;border-bottom:1px solid #1e293b;white-space:nowrap}
+th{color:#94a3b8;background:#070b14}
+#toast{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:#0f172a;color:#00ff9d;border:1px solid #00ff9d;padding:7px 14px;border-radius:8px;font-size:10px;font-weight:800;z-index:999;display:none}
+</style>
+</head>
+<body>
+<div id="toast"></div>
+<div class="header">
+  <div>
+    <div class="title">SAIF'S NSE APEXQUANT // INDIA PRO</div>
+    <div class="sub"><span class="dot"></span><span id="mkt-lbl">NSE CLOSED • NEXT 9:15 AM IST</span></div>
+  </div>
+  <div class="hdr-right">
+    <div class="clock" id="clk">12:20:24 AM<br>IST</div>
+    <button class="tok-btn" id="tok-btn" onclick="configureGitHubToken()">🔑 CLOUD</button>
+    <button class="sync-btn" onclick="hardRefreshSystem()">↻ SYNC</button>
+  </div>
+</div>
+
+<div class="grid">
+  <div class="card" style="cursor:default">
+    <div class="meta">NSE PORTFOLIO EQUITY</div>
+    <div class="price" style="color:#00ff9d" id="total-eq">₹162,591.27</div>
+    <div class="meta">Unr: <span id="unr-pnl">+0.00 ₹</span> | 5x MIS</div>
+  </div>
+  <div class="card" style="cursor:default">
+    <div class="meta">MARGIN & SLOTS (5X)</div>
+    <div class="meta" style="color:#f59e0b;font-weight:700">Used: <span id="used-margin">₹0.00</span></div>
+    <div class="meta" style="color:#00ff9d;font-weight:700">Free: <span id="free-wallet">₹162,591.27</span></div>
+    <div class="meta">Active Slots: <span id="slot-count">0/3</span></div>
+  </div>
+  <div class="card" style="cursor:default">
+    <div class="meta">TODAY NET P&L</div>
+    <div class="price" id="daily-pnl" style="color:#00ff9d">+60254.18 ₹</div>
+    <div class="meta">Charges: ₹<span id="total-fees">262.39</span></div>
+  </div>
+  <div class="card" style="cursor:default">
+    <div class="meta">WIN RATE / PF (<span id="trade-count">15</span> trades)</div>
+    <div class="price" id="wr-pf">53% / 9.88x</div>
+    <div class="meta" style="color:#00ff9d" id="tick-badge">Live Engine • Tick #0</div>
+  </div>
+</div>
+
+<div class="sec"><span>NSE LIVE CHART (<span id="active-chart-lbl">NIFTY 50 • 15m</span>)</span></div>
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchChart('NSE:NIFTY', 'NIFTY 50')">NIFTY 50</button>
+  <button class="tab-btn" onclick="switchChart('BSE:RELIANCE', 'RELIANCE')">RELIANCE</button>
+  <button class="tab-btn" onclick="switchChart('BSE:HDFCBANK', 'HDFCBANK')">HDFCBANK</button>
+  <button class="tab-btn" onclick="switchChart('BSE:ICICIBANK', 'ICICIBANK')">ICICIBANK</button>
+  <button class="tab-btn" onclick="switchChart('BSE:TCS', 'TCS')">TCS</button>
+  <button class="tab-btn" onclick="switchChart('BSE:INFY', 'INFY')">INFY</button>
+</div>
+<div class="card" style="padding:0;overflow:hidden;height:260px;margin-bottom:10px;cursor:default">
+  <iframe id="tv-frame" src="https://s.tradingview.com/widgetembed/?symbol=NSE%3ANIFTY&interval=15&theme=dark&style=1&timezone=Asia%2FKolkata&hide_top_toolbar=1&save_image=0" style="width:100%;height:100%;border:0"></iframe>
+</div>
+
+<div class="sec"><span>ACTIVE NSE TRADES (ENTRY TIME, LIVE P&L & SL/TP)</span><span style="font-size:9px;color:#00ff9d">REAL-TIME</span></div>
+<div class="grid" id="active-grid"></div>
+
+<div class="sec"><span>1H • 15m NSE SCANNER</span><span style="font-size:9px;color:#94a3b8">TAP FOR CHART</span></div>
+<div class="grid" id="scanner-grid"></div>
+
+<div class="sec">NSE EXECUTION LEDGER (DATE, TIME, PRICE & NET P&L)</div>
+<div class="tbl-wrap">
+  <table><thead><tr><th>Date & Time (IST)</th><th>Stock</th><th>Action</th><th>Status</th><th>Fill Price</th><th>Net P&L</th></tr></thead><tbody id="ledger-body"><tr><td>SELL</td><td><b>TARGET HIT</b></td><td>2647.13</td><td>nan</td><td>₹nan</td><td style='color:#ff4d6d;font-weight:700'>+nan ₹</td></tr><tr><td>BUY</td><td><b>TARGET HIT</b></td><td>1676.86</td><td>nan</td><td>₹nan</td><td style='color:#ff4d6d;font-weight:700'>+nan ₹</td></tr><tr><td>SELL</td><td><b>SL HIT</b></td><td>25947.74</td><td>nan</td><td>₹nan</td><td style='color:#ff4d6d;font-weight:700'>+nan ₹</td></tr><tr><td>12:34:11</td><td><b>TCS</b></td><td>SELL</td><td>OPEN</td><td>₹0.00</td><td style='color:#ff4d6d;font-weight:700'>-71.40 ₹</td></tr><tr><td>12:51:13</td><td><b>TCS</b></td><td>SELL</td><td>TARGET HIT 🎯</td><td>₹2,647.30</td><td style='color:#00ff9d;font-weight:700'>+294.70 ₹</td></tr><tr><td>11:00:45</td><td><b>RELIANCE</b></td><td>SELL</td><td>TARGET HIT 🎯</td><td>₹1,278.90</td><td style='color:#00ff9d;font-weight:700'>+399.00 ₹</td></tr><tr><td>14:40:01</td><td><b>HDFCBANK</b></td><td>SELL</td><td>OPEN</td><td>₹0.00</td><td style='color:#ff4d6d;font-weight:700'>-86.25 ₹</td></tr><tr><td>10:46:17</td><td><b>NIFTY 50</b></td><td>SELL</td><td>OPEN</td><td>₹0.00</td><td style='color:#ff4d6d;font-weight:700'>-2.55 ₹</td></tr><tr><td>12:26:07</td><td><b>HDFCBANK</b></td><td>BUY</td><td>SL HIT 🛑</td><td>₹861.70</td><td style='color:#ff4d6d;font-weight:700'>-223.30 ₹</td></tr><tr><td>10:25:33</td><td><b>TCS</b></td><td>BUY</td><td>TARGET HIT 🎯</td><td>₹2,734.00</td><td style='color:#00ff9d;font-weight:700'>+427.70 ₹</td></tr><tr><td>13:40:13</td><td><b>RELIANCE</b></td><td>SELL</td><td>TARGET HIT 🎯</td><td>₹1,305.50</td><td style='color:#00ff9d;font-weight:700'>+343.50 ₹</td></tr><tr><td>10:32:35</td><td><b>HDFCBANK</b></td><td>SELL</td><td>SL HIT 🛑</td><td>₹876.35</td><td style='color:#ff4d6d;font-weight:700'>-318.55 ₹</td></tr><tr><td>15:12:11</td><td><b>TCS</b></td><td>BUY</td><td>TARGET HIT 🎯</td><td>₹2,619.40</td><td style='color:#00ff9d;font-weight:700'>+478.10 ₹</td></tr><tr><td>13:55:41</td><td><b>ICICIBANK</b></td><td>BUY</td><td>OPEN</td><td>₹0.00</td><td style='color:#00ff9d;font-weight:700'>+153.60 ₹</td></tr><tr><td>12:26:35</td><td><b>NIFTY 50</b></td><td>BUY</td><td>TARGET HIT 🎯</td><td>₹26,091.20</td><td style='color:#00ff9d;font-weight:700'>+397.05 ₹</td></tr><tr><td>11:25:34</td><td><b>RELIANCE</b></td><td>BUY</td><td>SL HIT 🛑</td><td>₹1,328.40</td><td style='color:#ff4d6d;font-weight:700'>-228.20 ₹</td></tr><tr><td>10:29:06</td><td><b>HDFCBANK</b></td><td>SELL</td><td>SL HIT 🛑</td><td>₹867.75</td><td style='color:#ff4d6d;font-weight:700'>-187.45 ₹</td></tr><tr><td>10:29:06</td><td><b>RELIANCE</b></td><td>SELL</td><td>SL HIT 🛑</td><td>₹1,344.70</td><td style='color:#ff4d6d;font-weight:700'>-265.50 ₹</td></tr></tbody></table>
+</div>
+
+<script>
+const BOOT = {"market_open": false, "capital": 162591.26506674316, "daily_pnl": 60254.17506674315, "total_fees": 262.39164497560546, "wins": 8, "total_trades": 15, "gross_profit": 69642.61951951783, "gross_loss": 7051.354452774693, "pf_str": "9.88x", "positions": {}, "cards": [{"ticker": "^NSEI", "label": "NIFTY 50", "price": 25942.55, "rsi": 88.0, "adx": 17.2, "t1h": "BULL", "t15m": "BULL", "bias": "BULL", "status": "SL HIT (-5742\u20b9)"}, {"ticker": "RELIANCE.NS", "label": "RELIANCE", "price": 1284.7, "rsi": 69.7, "adx": 50.4, "t1h": "BEAR", "t15m": "BULL", "bias": "BULL", "status": "MARKET CLOSED"}, {"ticker": "HDFCBANK.NS", "label": "HDFCBANK", "price": 871.35, "rsi": 95.7, "adx": 38.7, "t1h": "BULL", "t15m": "BULL", "bias": "BULL", "status": "MARKET CLOSED"}, {"ticker": "ICICIBANK.NS", "label": "ICICIBANK", "price": 1677.2, "rsi": 81.7, "adx": 25.8, "t1h": "BULL", "t15m": "BULL", "bias": "BULL", "status": "TARGET HIT (+22989\u20b9)"}, {"ticker": "TCS.NS", "label": "TCS", "price": 2646.6, "rsi": 51.9, "adx": 27.9, "t1h": "BEAR", "t15m": "BEAR", "bias": "BEAR", "status": "TARGET HIT (+30914\u20b9)"}, {"ticker": "INFY.NS", "label": "INFY", "price": 1208.0, "rsi": 48.3, "adx": 41.4, "t1h": "BEAR", "t15m": "BEAR", "bias": "BEAR", "status": "MARKET CLOSED"}], "sync_ts": 1797101424249};
+const GH_OWNER = "msaif063-sudo";
+const GH_REPO = "ai-trading-bot";
+const TOKEN_KEY = "nse_gh_pat_v2";
+const STORAGE_KEY = "nse_rt_state_v2";
+const EFF_FEE = 0.0003;
+
+let livePrices = {};
+let tickCounter = 0;
+
+BOOT.cards.forEach(c => { livePrices[c.ticker] = c.price; });
+
+let savedRT = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+let rtState = (savedRT && savedRT.sync_ts === BOOT.sync_ts) ? savedRT : {
+  sync_ts: BOOT.sync_ts,
+  capital: BOOT.capital,
+  daily_pnl: BOOT.daily_pnl,
+  total_fees: BOOT.total_fees,
+  wins: BOOT.wins,
+  total_trades: BOOT.total_trades,
+  positions: JSON.parse(JSON.stringify(BOOT.positions || {})),
+  closed_logs: []
+};
+
+function saveRT() { localStorage.setItem(STORAGE_KEY, JSON.stringify(rtState)); }
+
+function hardRefreshSystem() {
+  localStorage.removeItem(STORAGE_KEY);
+  const url = new URL(window.location.href);
+  url.searchParams.set("sync", Date.now());
+  window.location.href = url.toString();
+}
+
+function showToast(msg, isErr = false) {
+  const t = document.getElementById("toast");
+  t.innerText = msg;
+  t.style.color = isErr ? "#ff4d6d" : "#00ff9d";
+  t.style.borderColor = isErr ? "#ff4d6d" : "#00ff9d";
+  t.style.display = "block";
+  setTimeout(() => { t.style.display = "none"; }, 3500);
+}
+
+function updateTokenBadge() {
+  const btn = document.getElementById("tok-btn");
+  if (localStorage.getItem(TOKEN_KEY)) {
+    btn.classList.add("ok");
+    btn.innerText = "☁️ SYNCED";
+  }
+}
+updateTokenBadge();
+
+function configureGitHubToken() {
+  const val = prompt("Paste GitHub Fine-Grained Token (Contents: Read & Write) for ai-trading-bot:", localStorage.getItem(TOKEN_KEY) || "");
+  if (val !== null) {
+    val.trim() ? localStorage.setItem(TOKEN_KEY, val.trim()) : localStorage.removeItem(TOKEN_KEY);
+    updateTokenBadge();
+    showToast("Cloud Token Saved!");
+  }
+}
+
+function switchChart(tvSym, lbl) {
+  document.getElementById("active-chart-lbl").innerText = lbl + " • 15m";
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.innerText === lbl));
+  document.getElementById("tv-frame").src = `https://s.tradingview.com/widgetembed/?symbol=${encodeURIComponent(tvSym)}&interval=15&theme=dark&style=1&timezone=Asia%2FKolkata&hide_top_toolbar=1&save_image=0`;
+}
+
+async function pushNSECloseToGitHub(ticker, stockLabel, side, statusTag, exitFill, fee, realized, timeStr) {
+  const token = localStorage.getItem(TOKEN_KEY);
+  if (!token) {
+    showToast("Closed locally (Set 🔑 CLOUD token to sync server)", true);
+    return;
+  }
+  try {
+    const headers = {
+      "Authorization": `Bearer ${token}`,
+      "Accept": "application/vnd.github+json",
+      "Content-Type": "application/json"
+    };
+    const stRes = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/nse_state.json`, { headers, cache: "no-store" });
+    if (stRes.ok) {
+      const stMeta = await stRes.json();
+      const stObj = JSON.parse(decodeURIComponent(escape(atob(stMeta.content.replace(/\n/g, "")))));
+      if (stObj.positions && stObj.positions[ticker]) {
+        delete stObj.positions[ticker];
+        stObj.capital = (stObj.capital || 100000) + realized;
+        stObj.daily_pnl = (stObj.daily_pnl || 0) + realized;
+        stObj.total_fees = (stObj.total_fees || 0) + fee;
+        stObj.total_trades = (stObj.total_trades || 0) + 1;
+        if (realized > 0) stObj.wins = (stObj.wins || 0) + 1;
+        await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/nse_state.json`, {
+          method: "PUT",
+          headers,
+          body: JSON.stringify({
+            message: `Close ${stockLabel} (${realized >= 0 ? '+' : ''}${realized.toFixed(2)} INR)`,
+            content: btoa(unescape(encodeURIComponent(JSON.stringify(stObj, null, 2)))),
+            sha: stMeta.sha
+          })
+        });
+      }
+    }
+    const csvRes = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/pro_paper_trades.csv`, { headers, cache: "no-store" });
+    if (csvRes.ok) {
+      const csvMeta = await csvRes.json();
+      let csvText = decodeURIComponent(escape(atob(csvMeta.content.replace(/\n/g, ""))));
+      if (!csvText.endsWith("\n")) csvText += "\n";
+      csvText += `${timeStr},${stockLabel},${side},${statusTag},${exitFill.toFixed(2)},${realized.toFixed(2)}\n`;
+      await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/pro_paper_trades.csv`, {
+        method: "PUT",
+        headers,
+        body: JSON.stringify({
+          message: `Log ${stockLabel} ${statusTag}`,
+          content: btoa(unescape(encodeURIComponent(csvText))),
+          sha: csvMeta.sha
+        })
+      });
+    }
+    showToast(`☁️ ${stockLabel} Synced to GitHub!`);
+  } catch (e) {
+    showToast("Cloud Sync Failed", true);
+  }
+}
+
+function closeNSEPosition(ticker, statusTag, exitPx) {
+  const pos = rtState.positions[ticker];
+  if (!pos || pos.closing) return;
+  pos.closing = true;
+
+  const exitFill = pos.side === "BUY" ? exitPx * 0.9998 : exitPx * 1.0002;
+  const fee = (exitFill * pos.qty) * EFF_FEE;
+  const rawPnl = pos.side === "BUY" ? (exitFill - pos.entry) * pos.qty : (pos.entry - exitFill) * pos.qty;
+  const realized = rawPnl - fee;
+
+  rtState.capital += realized;
+  rtState.daily_pnl += realized;
+  rtState.total_fees += fee;
+  rtState.total_trades += 1;
+  if (realized > 0) rtState.wins += 1;
+
+  const nowIST = new Date().toLocaleString('sv-SE', {timeZone:'Asia/Kolkata'}).slice(0, 16);
+  rtState.closed_logs.unshift({
+    time: nowIST,
+    stock: pos.label,
+    action: pos.side,
+    status: statusTag,
+    price: exitFill.toFixed(2),
+    pnl: realized.toFixed(2)
+  });
+
+  delete rtState.positions[ticker];
+  saveRT();
+  renderLedger();
+  renderDashboard();
+  pushNSECloseToGitHub(ticker, pos.label, pos.side, statusTag, exitFill, fee, realized, nowIST);
+}
+
+const BASE_LEDGER = document.getElementById("ledger-body").innerHTML;
+function renderLedger() {
+  const extra = rtState.closed_logs.map(r => {
+    const pVal = parseFloat(r.pnl);
+    const col = pVal >= 0 ? "#00ff9d" : "#ff4d6d";
+    return `<tr><td>${r.time}</td><td><b>${r.stock}</b></td><td>${r.action}</td><td>${r.status}</td><td>₹${parseFloat(r.price).toLocaleString('en-IN')}</td><td style="color:${col};font-weight:700">${pVal>=0?'+':''}${r.pnl} ₹</td></tr>`;
+  }).join("");
+  document.getElementById("ledger-body").innerHTML = extra + BASE_LEDGER;
+}
+
+function renderScanner() {
+  document.getElementById("scanner-grid").innerHTML = BOOT.cards.map(c => {
+    const p = livePrices[c.ticker] || c.price;
+    const bCol = c.bias === "BULL" ? "#00ff9d" : "#ff4d6d";
+    const c1 = c.t1h === "BULL" ? "bull-p" : "bear-p";
+    const c15 = c.t15m === "BULL" ? "bull-p" : "bear-p";
+    const tvSym = c.ticker === "^NSEI" ? "NSE:NIFTY" : "BSE:" + c.label;
+    return `
+      <div class="card" onclick="switchChart('${tvSym}', '${c.label}')">
+        <div class="row"><b>${c.label}</b><span style="color:${bCol};font-size:9.5px;font-weight:900">${c.bias}</span></div>
+        <div class="price" id="px-${c.label}">₹${p.toLocaleString('en-IN', {minimumFractionDigits:2, maximumFractionDigits:2})}</div>
+        <div style="margin:4px 0"><span class="mtf-pill ${c1}">1H:${c.t1h}</span><span class="mtf-pill ${c15}">15m:${c.t15m}</span></div>
+        <div class="meta">RSI: ${c.rsi} | ADX: ${c.adx}</div>
+        <div class="badge">${c.status}</div>
+      </div>`;
+  }).join("");
+}
+
+function renderDashboard() {
+  let usedMargin = 0;
+  let unrTotal = 0;
+  const posKeys = Object.keys(rtState.positions || {});
+  const activeGrid = document.getElementById("active-grid");
+
+  if (posKeys.length === 0) {
+    activeGrid.innerHTML = '<div class="card" style="grid-column:1/-1;text-align:center;color:#94a3b8;font-size:10.5px;cursor:default">Scanning NIFTY 50, RELIANCE, HDFCBANK, ICICIBANK, TCS (0/3 Slots Open)...</div>';
+  } else {
+    let cardsHtml = "";
+    for (const k of posKeys) {
+      const p = rtState.positions[k];
+      if (!p) continue;
+      const curPx = livePrices[k] || p.entry;
+
+      // Instant Millisecond SL / Target Auto-Execution
+      if (p.side === "BUY" && curPx <= p.sl) { closeNSEPosition(k, "SL HIT", curPx); continue; }
+      if (p.side === "BUY" && curPx >= p.tp) { closeNSEPosition(k, "TARGET HIT", curPx); continue; }
+      if (p.side === "SELL" && curPx >= p.sl) { closeNSEPosition(k, "SL HIT", curPx); continue; }
+      if (p.side === "SELL" && curPx <= p.tp) { closeNSEPosition(k, "TARGET HIT", curPx); continue; }
+
+      usedMargin += p.margin;
+      const netPnl = ((p.side === "BUY" ? (curPx - p.entry) : (p.entry - curPx)) * p.qty) - ((curPx * p.qty) * EFF_FEE);
+      unrTotal += netPnl;
+      const sCol = p.side === "BUY" ? "#00ff9d" : "#f59e0b";
+      const pCol = netPnl >= 0 ? "#00ff9d" : "#ff4d6d";
+      const tvSym = k === "^NSEI" ? "NSE:NIFTY" : "BSE:" + p.label;
+      const openTime = p.opened_time || "Today IST";
+
+      cardsHtml += `
+        <div class="card" style="border-color:${sCol}" onclick="switchChart('${tvSym}', '${p.label}')">
+          <div class="row"><b>${p.label}</b><span style="color:${sCol};font-size:10px;font-weight:800">${p.side} (${p.qty} Qty)</span></div>
+          <div class="price" style="color:${pCol}">${netPnl >= 0 ? '+' : ''}${netPnl.toFixed(2)} ₹</div>
+          <div class="meta">LTP: <b>₹${curPx.toLocaleString('en-IN', {minimumFractionDigits:2})}</b> | Entry: ₹${p.entry.toLocaleString('en-IN')}</div>
+          <div class="meta" style="color:#38bdf8">SL: ₹${p.sl.toFixed(2)} | TP: ₹${p.tp.toFixed(2)}</div>
+          <div class="meta" style="color:#cbd5e1">Taken: ${openTime}</div>
+          <button class="close-btn" onclick="event.stopPropagation(); closeNSEPosition('${k}', 'MANUAL EXIT', ${curPx});">BOOK / CLOSE NOW</button>
+        </div>`;
+    }
+    activeGrid.innerHTML = cardsHtml;
+  }
+
+  const totalEq = rtState.capital + unrTotal;
+  const wr = rtState.total_trades > 0 ? (rtState.wins / rtState.total_trades) * 100 : 0;
+
+  document.getElementById("total-eq").innerText = "₹" + totalEq.toLocaleString('en-IN', {minimumFractionDigits:2, maximumFractionDigits:2});
+  const unrEl = document.getElementById("unr-pnl");
+  unrEl.innerText = (unrTotal >= 0 ? "+" : "") + unrTotal.toFixed(2) + " ₹";
+  unrEl.style.color = unrTotal >= 0 ? "#00ff9d" : "#ff4d6d";
+
+  document.getElementById("used-margin").innerText = "₹" + usedMargin.toLocaleString('en-IN', {maximumFractionDigits:2});
+  document.getElementById("free-wallet").innerText = "₹" + Math.max(rtState.capital - usedMargin, 0).toLocaleString('en-IN', {maximumFractionDigits:2});
+  document.getElementById("slot-count").innerText = `${Object.keys(rtState.positions).length}/3`;
+
+  const dpEl = document.getElementById("daily-pnl");
+  dpEl.innerText = (rtState.daily_pnl >= 0 ? "+" : "") + rtState.daily_pnl.toFixed(2) + " ₹";
+  dpEl.style.color = rtState.daily_pnl >= 0 ? "#00ff9d" : "#ff4d6d";
+  document.getElementById("trade-count").innerText = rtState.total_trades;
+  document.getElementById("wr-pf").innerText = `${wr.toFixed(0)}% / ${BOOT.pf_str}`;
+}
+
+// Sub-Second (800ms) Live NSE Price Stream via Yahoo Finance Chart Endpoint
+const YF_MAP = {
+  "%5ENSEI": "^NSEI",
+  "RELIANCE.NS": "RELIANCE.NS",
+  "HDFCBANK.NS": "HDFCBANK.NS",
+  "ICICIBANK.NS": "ICICIBANK.NS",
+  "TCS.NS": "TCS.NS",
+  "INFY.NS": "INFY.NS"
+};
+
+async function pollLiveNSETicks() {
+  tickCounter++;
+  document.getElementById("tick-badge").innerText = `Live Stream • Tick #${tickCounter}`;
+  if (!BOOT.market_open) return;
+
+  for (const [encSym, rawSym] of Object.entries(YF_MAP)) {
+    try {
+      const res = await fetch(`https://query1.finance.yahoo.com/v8/finance/chart/${encSym}?interval=1m&range=1d`, {cache: "no-store"});
+      if (res.ok) {
+        const json = await res.json();
+        const meta = json?.chart?.result?.[0]?.meta;
+        if (meta && meta.regularMarketPrice) {
+          const newPx = parseFloat(meta.regularMarketPrice);
+          const oldPx = livePrices[rawSym] || newPx;
+          livePrices[rawSym] = newPx;
+          const cardObj = BOOT.cards.find(x => x.ticker === rawSym);
+          if (cardObj) {
+            const el = document.getElementById("px-" + cardObj.label);
+            if (el) {
+              el.innerText = "₹" + newPx.toLocaleString('en-IN', {minimumFractionDigits:2, maximumFractionDigits:2});
+              el.classList.toggle("flash-up", newPx > oldPx);
+              el.classList.toggle("flash-dn", newPx < oldPx);
+            }
+          }
+        }
+      }
+    } catch (e) {}
+  }
+  renderDashboard();
+}
+
+renderScanner();
+renderLedger();
+renderDashboard();
+setInterval(pollLiveNSETicks, 800);
+
+setInterval(() => {
+  const t = new Date().toLocaleTimeString('en-IN', {timeZone:'Asia/Kolkata'});
+  document.getElementById("clk").innerHTML = t + "<br>IST";
+}, 1000);
+</script>
+</body></html>

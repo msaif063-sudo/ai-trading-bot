@@ -1,52 +1,17 @@
 {
-  "version": "nse_v1_cloud_pro",
+  "version": "nse_v2_realtime_pro",
   "currency": "INR",
-  "capital": 114430.79,
+  "capital": 162591.26506674316,
   "peak_equity": 114430.79,
-  "positions": {
-    "ICICIBANK.NS": {
-      "ticker": "ICICIBANK.NS",
-      "label": "ICICIBANK",
-      "side": "BUY",
-      "margin": 15000.0,
-      "entry": 1280.0,
-      "qty": 58,
-      "sl": 1265.0,
-      "tp": 1310.0,
-      "opened_ts": 1765440000,
-      "reason": "4H+1H+15m Bull Align"
-    },
-    "^NSEI": {
-      "ticker": "^NSEI",
-      "label": "NIFTY 50",
-      "side": "SELL",
-      "margin": 20000.0,
-      "entry": 24520.0,
-      "qty": 4,
-      "sl": 24610.0,
-      "tp": 24350.0,
-      "opened_ts": 1765520000,
-      "reason": "4H+1H+15m Bear Align"
-    },
-    "TCS.NS": {
-      "ticker": "TCS.NS",
-      "label": "TCS",
-      "side": "SELL",
-      "margin": 18000.0,
-      "entry": 4120.0,
-      "qty": 21,
-      "sl": 4155.0,
-      "tp": 4055.0,
-      "opened_ts": 1765540000,
-      "reason": "4H+1H+15m Bear Align"
-    }
-  },
-  "daily_pnl": 12093.70,
+  "positions": {},
+  "daily_pnl": 60254.17506674315,
   "last_day": "2026-12-13",
-  "cooldown": {},
-  "wins": 6,
-  "total_trades": 12,
-  "gross_profit": 15740.05,
-  "gross_loss": 1309.26,
-  "total_fees": 185.40
+  "cooldown": {
+    "^NSEI": 1797103224.249867
+  },
+  "wins": 8,
+  "total_trades": 15,
+  "gross_profit": 69642.61951951783,
+  "gross_loss": 7051.354452774693,
+  "total_fees": 262.39164497560546
 }
