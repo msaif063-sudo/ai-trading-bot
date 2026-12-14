@@ -1,15 +1,46 @@
 {
   "version": "nse_v3_ultimate_pro",
   "currency": "INR",
-  "capital": 114430.79,
+  "capital": 114371.29480160978,
   "peak_equity": 114430.79,
-  "positions": {},
-  "daily_pnl": 14430.79,
-  "last_day": "2026-12-13",
+  "positions": {
+    "ICICIBANK.NS": {
+      "ticker": "ICICIBANK.NS",
+      "label": "ICICIBANK",
+      "side": "BUY",
+      "margin": 19752.429407856445,
+      "entry": 1673.9346955810547,
+      "qty": 59,
+      "sl": 1668.0196661097937,
+      "tp": 1684.854749989537,
+      "tp1_done": false,
+      "tp2_done": false,
+      "opened_ts": 1797223150.893838,
+      "opened_time": "14 Dec 2026 10:09:10",
+      "reason": "4H+1H+15m Bull Align"
+    },
+    "INFY.NS": {
+      "ticker": "INFY.NS",
+      "label": "INFY",
+      "side": "SELL",
+      "margin": 19911.036185615234,
+      "entry": 1199.4600111816405,
+      "qty": 83,
+      "sl": 1206.3871517717632,
+      "tp": 1186.671443938337,
+      "tp1_done": false,
+      "tp2_done": false,
+      "opened_ts": 1797223150.893838,
+      "opened_time": "14 Dec 2026 10:09:10",
+      "reason": "4H+1H+15m Bear Align"
+    }
+  },
+  "daily_pnl": -59.495198390207506,
+  "last_day": "2026-12-14",
   "cooldown": {},
   "wins": 6,
   "total_trades": 12,
   "gross_profit": 15740.05,
   "gross_loss": 1309.26,
-  "total_fees": 185.4
+  "total_fees": 244.89519839020753
 }
