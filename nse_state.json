@@ -1,39 +1,9 @@
 {
   "version": "nse_v3_ultimate_pro",
   "currency": "INR",
-  "capital": 116133.79634211374,
+  "capital": 114667.70341199356,
   "peak_equity": 114430.79,
   "positions": {
-    "HDFCBANK.NS": {
-      "ticker": "HDFCBANK.NS",
-      "label": "HDFCBANK",
-      "side": "SELL",
-      "margin": 19918.61576070557,
-      "entry": 866.0267722045899,
-      "qty": 115,
-      "sl": 870.8599966918946,
-      "tp": 857.1038962280273,
-      "tp1_done": false,
-      "tp2_done": false,
-      "opened_ts": 1797480794.638072,
-      "opened_time": "17 Dec 2026 09:43:14",
-      "reason": "4H+1H+15m Bear Align"
-    },
-    "ICICIBANK.NS": {
-      "ticker": "ICICIBANK.NS",
-      "label": "ICICIBANK",
-      "side": "SELL",
-      "margin": 19969.844636416015,
-      "entry": 1636.8725111816407,
-      "qty": 61,
-      "sl": 1642.6853773925782,
-      "tp": 1626.1410658691407,
-      "tp1_done": false,
-      "tp2_done": false,
-      "opened_ts": 1797480794.638072,
-      "opened_time": "17 Dec 2026 09:43:14",
-      "reason": "4H+1H+15m Bear Align"
-    },
     "INFY.NS": {
       "ticker": "INFY.NS",
       "label": "INFY",
@@ -48,18 +18,33 @@
       "opened_ts": 1797480794.638072,
       "opened_time": "17 Dec 2026 09:43:14",
       "reason": "4H+1H+15m Bear Align"
+    },
+    "TCS.NS": {
+      "ticker": "TCS.NS",
+      "label": "TCS",
+      "side": "SELL",
+      "margin": 19862.62668,
+      "entry": 2546.4906,
+      "qty": 39,
+      "sl": 2562.0534662109376,
+      "tp": 2517.7591546875,
+      "tp1_done": false,
+      "tp2_done": false,
+      "opened_ts": 1797483377.7133825,
+      "opened_time": "17 Dec 2026 10:26:17",
+      "reason": "4H+1H+15m Bear Align"
     }
   },
-  "daily_pnl": -89.54384717568236,
+  "daily_pnl": -1555.6367772958588,
   "last_day": "2026-12-17",
   "cooldown": {
-    "ICICIBANK.NS": 1797310439.4030309,
+    "ICICIBANK.NS": 1797485177.7133825,
     "TCS.NS": 1797316629.1280966,
-    "HDFCBANK.NS": 1797330199.1216464
+    "HDFCBANK.NS": 1797485177.7133825
   },
   "wins": 16,
-  "total_trades": 26,
+  "total_trades": 28,
   "gross_profit": 20425.527674651737,
-  "gross_loss": 3888.1892000337566,
-  "total_fees": 902.183453088889
+  "gross_loss": 5324.488190133932,
+  "total_fees": 992.2228997496093
 }
