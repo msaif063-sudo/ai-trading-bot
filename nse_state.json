@@ -1,66 +1,21 @@
 {
   "version": "nse_v3_ultimate_pro",
   "currency": "INR",
-  "capital": 115561.62015015818,
+  "capital": 114496.0437416763,
   "peak_equity": 114430.79,
-  "positions": {
-    "TCS.NS": {
-      "ticker": "TCS.NS",
-      "label": "TCS",
-      "side": "SELL",
-      "margin": 19997.599289453126,
-      "entry": 2499.699911181641,
-      "qty": 40,
-      "sl": 2515.5599383858817,
-      "tp": 2470.4198609584264,
-      "tp1_done": false,
-      "tp2_done": false,
-      "opened_ts": 1797567718.2661123,
-      "opened_time": "18 Dec 2026 09:51:58",
-      "reason": "4H+1H+15m Bear Align"
-    },
-    "RELIANCE.NS": {
-      "ticker": "RELIANCE.NS",
-      "label": "RELIANCE",
-      "side": "BUY",
-      "margin": 19856.67054,
-      "entry": 1256.7513,
-      "qty": 79,
-      "sl": 1250.046984814453,
-      "tp": 1269.128497265625,
-      "tp1_done": false,
-      "tp2_done": false,
-      "opened_ts": 1797572729.765727,
-      "opened_time": "18 Dec 2026 11:15:29",
-      "reason": "4H+1H+15m Bull Align"
-    },
-    "ICICIBANK.NS": {
-      "ticker": "ICICIBANK.NS",
-      "label": "ICICIBANK",
-      "side": "BUY",
-      "margin": 19859.170746972657,
-      "entry": 1654.9308955810548,
-      "qty": 60,
-      "sl": 1648.0409114501954,
-      "tp": 1667.6508662841798,
-      "tp1_done": false,
-      "tp2_done": false,
-      "opened_ts": 1797574909.8455405,
-      "opened_time": "18 Dec 2026 11:51:49",
-      "reason": "4H+1H+15m Bull Align"
-    }
-  },
-  "daily_pnl": -1189.2600332582617,
+  "positions": {},
+  "daily_pnl": -2254.8364417401376,
   "last_day": "2026-12-18",
   "cooldown": {
-    "ICICIBANK.NS": 1797502624.297702,
-    "TCS.NS": 1797316629.1280966,
+    "ICICIBANK.NS": 1797589407.6558735,
+    "TCS.NS": 1797589407.6558735,
     "HDFCBANK.NS": 1797576709.8455405,
-    "^NSEI": 1797574529.765727
+    "^NSEI": 1797574529.765727,
+    "RELIANCE.NS": 1797589407.6558735
   },
   "wins": 20,
-  "total_trades": 36,
+  "total_trades": 39,
   "gross_profit": 22843.420674581736,
-  "gross_loss": 6653.213946541732,
-  "total_fees": 1352.2984077276124
+  "gross_loss": 7718.790355023608,
+  "total_fees": 1441.7941875474025
 }
