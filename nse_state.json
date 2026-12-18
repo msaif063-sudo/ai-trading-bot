@@ -1,24 +1,9 @@
 {
   "version": "nse_v3_ultimate_pro",
   "currency": "INR",
-  "capital": 116668.01099045327,
+  "capital": 116162.85408544952,
   "peak_equity": 114430.79,
   "positions": {
-    "^NSEI": {
-      "ticker": "^NSEI",
-      "label": "NIFTY 50",
-      "side": "SELL",
-      "margin": 15370.90567265625,
-      "entry": 25618.17612109375,
-      "qty": 3,
-      "sl": 25685.562114397322,
-      "tp": 25493.771210379466,
-      "tp1_done": false,
-      "tp2_done": false,
-      "opened_ts": 1797567718.2661123,
-      "opened_time": "18 Dec 2026 09:51:58",
-      "reason": "4H+1H+15m Bear Align"
-    },
     "HDFCBANK.NS": {
       "ticker": "HDFCBANK.NS",
       "label": "HDFCBANK",
@@ -48,19 +33,34 @@
       "opened_ts": 1797567718.2661123,
       "opened_time": "18 Dec 2026 09:51:58",
       "reason": "4H+1H+15m Bear Align"
+    },
+    "RELIANCE.NS": {
+      "ticker": "RELIANCE.NS",
+      "label": "RELIANCE",
+      "side": "BUY",
+      "margin": 19856.67054,
+      "entry": 1256.7513,
+      "qty": 79,
+      "sl": 1250.046984814453,
+      "tp": 1269.128497265625,
+      "tp1_done": false,
+      "tp2_done": false,
+      "opened_ts": 1797572729.765727,
+      "opened_time": "18 Dec 2026 11:15:29",
+      "reason": "4H+1H+15m Bull Align"
     }
   },
-  "daily_pnl": -82.86919296316407,
+  "daily_pnl": -588.026097966914,
   "last_day": "2026-12-18",
   "cooldown": {
     "ICICIBANK.NS": 1797502624.297702,
     "TCS.NS": 1797316629.1280966,
     "HDFCBANK.NS": 1797485177.7133825,
-    "^NSEI": 1797502624.297702
+    "^NSEI": 1797574529.765727
   },
   "wins": 20,
-  "total_trades": 34,
+  "total_trades": 35,
   "gross_profit": 22843.420674581736,
-  "gross_loss": 5606.396868177093,
-  "total_fees": 1239.5537579110253
+  "gross_loss": 6081.768767370843,
+  "total_fees": 1292.5307761960253
 }
