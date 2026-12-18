@@ -1,10 +1,56 @@
 {
   "version": "nse_v3_ultimate_pro",
   "currency": "INR",
-  "capital": 116750.88018341643,
+  "capital": 116668.01099045327,
   "peak_equity": 114430.79,
-  "positions": {},
-  "daily_pnl": 0.0,
+  "positions": {
+    "^NSEI": {
+      "ticker": "^NSEI",
+      "label": "NIFTY 50",
+      "side": "SELL",
+      "margin": 15370.90567265625,
+      "entry": 25618.17612109375,
+      "qty": 3,
+      "sl": 25685.562114397322,
+      "tp": 25493.771210379466,
+      "tp1_done": false,
+      "tp2_done": false,
+      "opened_ts": 1797567718.2661123,
+      "opened_time": "18 Dec 2026 09:51:58",
+      "reason": "4H+1H+15m Bear Align"
+    },
+    "HDFCBANK.NS": {
+      "ticker": "HDFCBANK.NS",
+      "label": "HDFCBANK",
+      "side": "SELL",
+      "margin": 19877.62368,
+      "entry": 871.8256,
+      "qty": 114,
+      "sl": 876.2038165527343,
+      "tp": 863.742738671875,
+      "tp1_done": false,
+      "tp2_done": false,
+      "opened_ts": 1797567718.2661123,
+      "opened_time": "18 Dec 2026 09:51:58",
+      "reason": "4H+1H+15m Bear Align"
+    },
+    "TCS.NS": {
+      "ticker": "TCS.NS",
+      "label": "TCS",
+      "side": "SELL",
+      "margin": 19997.599289453126,
+      "entry": 2499.699911181641,
+      "qty": 40,
+      "sl": 2515.5599383858817,
+      "tp": 2470.4198609584264,
+      "tp1_done": false,
+      "tp2_done": false,
+      "opened_ts": 1797567718.2661123,
+      "opened_time": "18 Dec 2026 09:51:58",
+      "reason": "4H+1H+15m Bear Align"
+    }
+  },
+  "daily_pnl": -82.86919296316407,
   "last_day": "2026-12-18",
   "cooldown": {
     "ICICIBANK.NS": 1797502624.297702,
@@ -16,5 +62,5 @@
   "total_trades": 34,
   "gross_profit": 22843.420674581736,
   "gross_loss": 5606.396868177093,
-  "total_fees": 1156.6845649478612
+  "total_fees": 1239.5537579110253
 }
