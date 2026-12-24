@@ -1,67 +1,21 @@
 {
   "version": "nse_v3_ultimate_pro",
   "currency": "INR",
-  "capital": 113954.925676316,
+  "capital": 114426.04892977148,
   "peak_equity": 114430.79,
-  "positions": {
-    "HDFCBANK.NS": {
-      "ticker": "HDFCBANK.NS",
-      "label": "HDFCBANK",
-      "side": "SELL",
-      "margin": 19917.855915146483,
-      "entry": 858.5282722045898,
-      "qty": 116,
-      "sl": 862.0289762887137,
-      "tp": 852.065433895438,
-      "tp1_done": false,
-      "tp2_done": false,
-      "opened_ts": 1798086706.4922993,
-      "opened_time": "24 Dec 2026 10:01:46",
-      "reason": "4H+1H+15m Bear Align"
-    },
-    "TCS.NS": {
-      "ticker": "TCS.NS",
-      "label": "TCS",
-      "side": "SELL",
-      "margin": 19856.028000000002,
-      "entry": 2482.0035000000003,
-      "qty": 40,
-      "sl": 2491.957781180246,
-      "tp": 2463.626365513393,
-      "tp1_done": false,
-      "tp2_done": false,
-      "opened_ts": 1798089884.6205156,
-      "opened_time": "24 Dec 2026 10:54:44",
-      "reason": "4H+1H+15m Bear Align"
-    },
-    "ICICIBANK.NS": {
-      "ticker": "ICICIBANK.NS",
-      "label": "ICICIBANK",
-      "side": "BUY",
-      "margin": 19900.959693911132,
-      "entry": 1631.2262044189454,
-      "qty": 61,
-      "sl": 1626.9858643554687,
-      "tp": 1639.054524536133,
-      "tp1_done": false,
-      "tp2_done": false,
-      "opened_ts": 1798096532.8140738,
-      "opened_time": "24 Dec 2026 12:45:32",
-      "reason": "4H+1H+15m Bull Align"
-    }
-  },
-  "daily_pnl": -89.51226541358642,
+  "positions": {},
+  "daily_pnl": 381.6109880418912,
   "last_day": "2026-12-24",
   "cooldown": {
-    "ICICIBANK.NS": 1797589407.6558735,
+    "ICICIBANK.NS": 1798108106.692146,
     "TCS.NS": 1798015153.9168806,
-    "HDFCBANK.NS": 1798018018.486963,
+    "HDFCBANK.NS": 1798108106.692146,
     "^NSEI": 1798018018.486963,
     "RELIANCE.NS": 1797937041.1368916
   },
-  "wins": 27,
-  "total_trades": 52,
-  "gross_profit": 25876.052251572135,
-  "gross_loss": 10866.226912278074,
-  "total_fees": 2204.59690658205
+  "wins": 28,
+  "total_trades": 55,
+  "gross_profit": 26506.886335572148,
+  "gross_loss": 11025.93774282261,
+  "total_fees": 2293.8805808609586
 }
