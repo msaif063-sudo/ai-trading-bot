@@ -1,10 +1,26 @@
 {
   "version": "nse_v3_ultimate_pro",
   "currency": "INR",
-  "capital": 112522.39231034585,
+  "capital": 112493.10486459926,
   "peak_equity": 114430.79,
-  "positions": {},
-  "daily_pnl": 0.0,
+  "positions": {
+    "TCS.NS": {
+      "ticker": "TCS.NS",
+      "label": "TCS",
+      "side": "BUY",
+      "margin": 19524.96383106445,
+      "entry": 2503.2004911621093,
+      "qty": 39,
+      "sl": 2489.6433483049664,
+      "tp": 2528.2290625906808,
+      "tp1_done": false,
+      "tp2_done": false,
+      "opened_ts": 1798605456.064221,
+      "opened_time": "30 Dec 2026 10:07:36",
+      "reason": "4H+1H+15m Bull Align"
+    }
+  },
+  "daily_pnl": -29.287445746596674,
   "last_day": "2026-12-30",
   "cooldown": {
     "ICICIBANK.NS": 1798531326.9483442,
@@ -18,5 +34,5 @@
   "total_trades": 64,
   "gross_profit": 26826.19029846241,
   "gross_loss": 12994.794329336331,
-  "total_fees": 2801.8155080625015
+  "total_fees": 2831.1029538090984
 }
