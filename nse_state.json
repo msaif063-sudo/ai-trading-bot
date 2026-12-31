@@ -4,8 +4,8 @@
   "capital": 111224.31381992843,
   "peak_equity": 114430.79,
   "positions": {},
-  "daily_pnl": -1298.0784904174284,
-  "last_day": "2026-12-30",
+  "daily_pnl": 0.0,
+  "last_day": "2026-12-31",
   "cooldown": {
     "ICICIBANK.NS": 1798531326.9483442,
     "TCS.NS": 1798453636.9017587,
