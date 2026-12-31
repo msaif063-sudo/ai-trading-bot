@@ -1,7 +1,7 @@
 {
   "version": "nse_v3_ultimate_pro",
   "currency": "INR",
-  "capital": 110788.18687500973,
+  "capital": 110758.51204071705,
   "peak_equity": 114430.79,
   "positions": {
     "RELIANCE.NS": {
@@ -33,9 +33,24 @@
       "opened_ts": 1798705930.2508082,
       "opened_time": "31 Dec 2026 14:02:10",
       "reason": "4H+1H+15m Bull Align"
+    },
+    "ICICIBANK.NS": {
+      "ticker": "ICICIBANK.NS",
+      "label": "ICICIBANK",
+      "side": "SELL",
+      "margin": 19783.222861791994,
+      "entry": 1621.5756444091796,
+      "qty": 61,
+      "sl": 1628.1034947509766,
+      "tp": 1609.5242283935547,
+      "tp1_done": false,
+      "tp2_done": false,
+      "opened_ts": 1798708835.938687,
+      "opened_time": "31 Dec 2026 14:50:35",
+      "reason": "4H+1H+15m Bear Align"
     }
   },
-  "daily_pnl": -436.1269449186879,
+  "daily_pnl": -465.8017792113759,
   "last_day": "2026-12-31",
   "cooldown": {
     "ICICIBANK.NS": 1798531326.9483442,
@@ -49,5 +64,5 @@
   "total_trades": 69,
   "gross_profit": 27694.423650883786,
   "gross_loss": 15396.459637650007,
-  "total_fees": 3144.069620254074
+  "total_fees": 3173.744454546762
 }
