@@ -1,10 +1,41 @@
 {
   "version": "nse_v3_ultimate_pro",
   "currency": "INR",
-  "capital": 110892.77371569107,
+  "capital": 110833.63008933107,
   "peak_equity": 114430.79,
-  "positions": {},
-  "daily_pnl": 0.0,
+  "positions": {
+    "TCS.NS": {
+      "ticker": "TCS.NS",
+      "label": "TCS",
+      "side": "BUY",
+      "margin": 19605.320279999996,
+      "entry": 2513.5026,
+      "qty": 39,
+      "sl": 2506.027622670201,
+      "tp": 2527.302558147321,
+      "tp1_done": false,
+      "tp2_done": false,
+      "opened_ts": 1798778544.8944032,
+      "opened_time": "01 Jan 2027 10:12:24",
+      "reason": "4H+1H+15m Bull Align"
+    },
+    "INFY.NS": {
+      "ticker": "INFY.NS",
+      "label": "INFY",
+      "side": "BUY",
+      "margin": 19823.76396,
+      "entry": 1089.2178,
+      "qty": 91,
+      "sl": 1085.7171015834263,
+      "tp": 1095.6806278459821,
+      "tp1_done": false,
+      "tp2_done": false,
+      "opened_ts": 1798778544.8944032,
+      "opened_time": "01 Jan 2027 10:12:24",
+      "reason": "4H+1H+15m Bull Align"
+    }
+  },
+  "daily_pnl": -59.14362635999999,
   "last_day": "2027-01-01",
   "cooldown": {
     "ICICIBANK.NS": 1798713497.953992,
@@ -18,5 +49,5 @@
   "total_trades": 72,
   "gross_profit": 28209.200471717842,
   "gross_loss": 15776.974783510046,
-  "total_fees": 3262.726456037587
+  "total_fees": 3321.870082397587
 }
