@@ -1,38 +1,22 @@
 {
   "version": "nse_v3_ultimate_pro",
   "currency": "INR",
-  "capital": 109088.3478493677,
+  "capital": 108770.9053034766,
   "peak_equity": 114430.79,
-  "positions": {
-    "HDFCBANK.NS": {
-      "ticker": "HDFCBANK.NS",
-      "label": "HDFCBANK",
-      "side": "BUY",
-      "margin": 19937.72732428711,
-      "entry": 844.8189544189453,
-      "qty": 118,
-      "sl": 842.6228643554687,
-      "tp": 848.8732745361327,
-      "tp1_done": false,
-      "tp2_done": false,
-      "opened_ts": 1798795530.258451,
-      "opened_time": "01 Jan 2027 14:55:30",
-      "reason": "4H+1H+15m Bull Align"
-    }
-  },
-  "daily_pnl": -1804.4258663233777,
+  "positions": {},
+  "daily_pnl": -2121.868412214474,
   "last_day": "2027-01-01",
   "cooldown": {
     "ICICIBANK.NS": 1798794301.6574047,
     "TCS.NS": 1798783711.3938696,
-    "HDFCBANK.NS": 1798794301.6574047,
+    "HDFCBANK.NS": 1798800208.8559654,
     "^NSEI": 1798617854.4920955,
     "RELIANCE.NS": 1798617854.4920955,
     "INFY.NS": 1798783711.3938696
   },
   "wins": 34,
-  "total_trades": 76,
+  "total_trades": 77,
   "gross_profit": 28209.200471717842,
-  "gross_loss": 17432.457796772556,
-  "total_fees": 3530.244498825829
+  "gross_loss": 17749.900342663652,
+  "total_fees": 3560.0648031397864
 }
